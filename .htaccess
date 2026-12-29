@@ -1,0 +1,19 @@
+Options -Indexes
+
+# Security headers (Apache mod_headers)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Block sensitive files from direct HTTP download
+<FilesMatch "(\.env|\.sql|\.log|\.md|composer\.json|package\.json|package-lock\.json|tailwind\.config\.js)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

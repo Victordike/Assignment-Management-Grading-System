@@ -1,0 +1,17 @@
+# Environment and secrets
+.env
+config/database.local.php
+
+# Dependencies and generated assets
+/vendor/
+/node_modules/
+/dist/
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# User uploads (keep directory placeholders only)
+uploads/*
+!uploads/**/.gitkeep

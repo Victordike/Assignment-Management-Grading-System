@@ -1,0 +1,12 @@
+{
+  "name": "amgs-fpog-bonny-assets",
+  "private": true,
+  "description": "Tailwind CSS build tooling only (Node.js is NOT the application backend).",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
